@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Swal from "sweetalert2";
 
@@ -13,6 +12,22 @@ import userService, {
     UserResponseDto,
 } from "@/app/apiservice/userservice";
 
+const PRESENCE_LABEL: Record<string, string> = {
+    ACTIVE: "Active now",
+    IDLE: "Idle (app open, not used)",
+    OFFLINE: "Offline",
+};
+
+const formatLastSeen = (value?: string) =>
+    value
+        ? new Date(value).toLocaleString("en-IN", {
+              day: "2-digit",
+              month: "short",
+              hour: "2-digit",
+              minute: "2-digit",
+          })
+        : "Never";
+
 function CompanyView() {
     const router = useRouter();
 
@@ -20,6 +35,9 @@ function CompanyView() {
     const [companyId, setCompanyId] = useState<number | null>(null);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState("");
+    const [presenceFilter, setPresenceFilter] = useState("ALL");
+
+    const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
     useEffect(() => {
         const storedCompanyId = localStorage.getItem("company_view_id");
@@ -46,8 +64,15 @@ function CompanyView() {
         const id = Number(storedCompanyId);
 
         setCompanyId(id);
-
         fetchCompanyUsers(id);
+
+        // Auto refresh presence every 15 seconds (silent)
+        timerRef.current = setInterval(() => fetchCompanyUsers(id, true), 15000);
+
+        return () => {
+            if (timerRef.current) clearInterval(timerRef.current);
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const Toast = Swal.mixin({
@@ -106,16 +131,13 @@ function CompanyView() {
         }
     };
 
-    const fetchCompanyUsers = async (id: number) => {
+    const fetchCompanyUsers = async (id: number, silent = false) => {
         try {
-            setLoading(true);
+            if (!silent) setLoading(true);
 
             const request: CompanyIdDto = {
                 id: id,
             };
-
-            console.log("Fetching users for Company ID:", id);
-            console.log("Request Body:", request);
 
             const response = await userService.getUsersByCompany(request);
 
@@ -124,36 +146,47 @@ function CompanyView() {
         } catch (error: any) {
             console.error("Error fetching company users:", error);
 
-            Swal.fire({
-                icon: "error",
-                title: "Failed to Load Users",
-                text:
-                    error?.response?.data?.message ||
-                    (typeof error?.response?.data === "string"
-                        ? error.response.data
-                        : "Unable to fetch company users."),
-                confirmButtonColor: "#064e45",
-            });
+            if (!silent) {
+                Swal.fire({
+                    icon: "error",
+                    title: "Failed to Load Users",
+                    text:
+                        error?.response?.data?.message ||
+                        (typeof error?.response?.data === "string"
+                            ? error.response.data
+                            : "Unable to fetch company users."),
+                    confirmButtonColor: "#064e45",
+                });
 
-            setUsers([]);
+                setUsers([]);
+            }
         } finally {
-            setLoading(false);
+            if (!silent) setLoading(false);
         }
     };
 
     const filteredUsers = useMemo(() => {
-        return users.filter((user) =>
-            [
+        return users.filter((user) => {
+            const matchesSearch = [
                 user.name || "",
                 user.email || "",
                 user.phone || "",
                 user.role || "",
             ].some((value) =>
                 value.toLowerCase().includes(search.toLowerCase())
-            )
-        );
-    }, [users, search]);
+            );
 
+            const matchesPresence =
+                presenceFilter === "ALL" ||
+                (user.presenceStatus ?? "OFFLINE") === presenceFilter;
+
+            return matchesSearch && matchesPresence;
+        });
+    }, [users, search, presenceFilter]);
+
+    const activeNow = users.filter((u) => u.presenceStatus === "ACTIVE").length;
+    const idleNow = users.filter((u) => u.presenceStatus === "IDLE").length;
+    const offlineNow = users.length - activeNow - idleNow;
 
     return (
         <section className="company-view-page">
@@ -194,19 +227,48 @@ function CompanyView() {
                 </div>
 
             </div>
+
             <div className="company-user-stats">
 
                 <div className="company-user-stat-card">
                     <div className="company-user-stat-icon total">
                         <i className="bi bi-people"></i>
                     </div>
-
                     <div>
                         <span>Total Users</span>
                         <h3>{users.length}</h3>
                     </div>
                 </div>
 
+                <div className="company-user-stat-card">
+                    <div className="company-user-stat-icon presence-stat-active">
+                        <i className="bi bi-circle-fill"></i>
+                    </div>
+                    <div>
+                        <span>Active Now</span>
+                        <h3>{activeNow}</h3>
+                    </div>
+                </div>
+
+                <div className="company-user-stat-card">
+                    <div className="company-user-stat-icon presence-stat-idle">
+                        <i className="bi bi-hourglass-split"></i>
+                    </div>
+                    <div>
+                        <span>Idle</span>
+                        <h3>{idleNow}</h3>
+                    </div>
+                </div>
+
+                <div className="company-user-stat-card">
+                    <div className="company-user-stat-icon presence-stat-offline">
+                        <i className="bi bi-moon"></i>
+                    </div>
+                    <div>
+                        <span>Offline</span>
+                        <h3>{offlineNow}</h3>
+                    </div>
+                </div>
 
             </div>
 
@@ -233,6 +295,17 @@ function CompanyView() {
                         />
                     </div>
 
+                    <select
+                        className="company-presence-filter"
+                        value={presenceFilter}
+                        onChange={(e) => setPresenceFilter(e.target.value)}
+                    >
+                        <option value="ALL">All Presence</option>
+                        <option value="ACTIVE">Active now</option>
+                        <option value="IDLE">Idle</option>
+                        <option value="OFFLINE">Offline</option>
+                    </select>
+
                 </div>
 
                 <div className="table-responsive">
@@ -244,11 +317,10 @@ function CompanyView() {
                                 <th>#</th>
                                 <th>User</th>
                                 <th>Email</th>
-                                <th>Password</th>
                                 <th>Phone</th>
-
                                 <th>Role</th>
-
+                                <th>Presence</th>
+                                <th>Last Seen</th>
                                 <th>Created Date</th>
                                 <th>Actions</th>
                             </tr>
@@ -259,7 +331,7 @@ function CompanyView() {
                             {loading ? (
 
                                 <tr>
-                                    <td colSpan={7}>
+                                    <td colSpan={9}>
                                         <div className="company-users-loading">
                                             <div className="spinner-border"></div>
                                             <p>Loading company users...</p>
@@ -290,7 +362,6 @@ function CompanyView() {
                                         </td>
 
                                         <td>{user.email}</td>
-                                        <td>{user.password}</td>
 
                                         <td>{user.phone || "-"}</td>
 
@@ -300,7 +371,16 @@ function CompanyView() {
                                             </span>
                                         </td>
 
-                                       
+                                        <td>
+                                            <span
+                                                className={`presence presence-${(user.presenceStatus ?? "OFFLINE").toLowerCase()}`}
+                                            >
+                                                <span className="presence-dot"></span>
+                                                {PRESENCE_LABEL[user.presenceStatus ?? "OFFLINE"]}
+                                            </span>
+                                        </td>
+
+                                        <td>{formatLastSeen(user.lastSeen)}</td>
 
                                         <td>
                                             {user.createdAt
@@ -309,6 +389,7 @@ function CompanyView() {
                                                 ).toLocaleDateString()
                                                 : "-"}
                                         </td>
+
                                         <td>
                                             <div className="company-user-actions">
                                                 <button
@@ -327,7 +408,6 @@ function CompanyView() {
                                                 >
                                                     <i className="bi bi-trash3-fill"></i>
                                                 </button>
-
                                             </div>
                                         </td>
 
@@ -338,20 +418,20 @@ function CompanyView() {
                             ) : (
 
                                 <tr>
-                                    <td colSpan={7}>
+                                    <td colSpan={9}>
                                         <div className="company-users-empty">
 
                                             <i className="bi bi-people"></i>
 
                                             <h5>
-                                                {search
+                                                {search || presenceFilter !== "ALL"
                                                     ? "No Users Found"
                                                     : "No Users Registered"}
                                             </h5>
 
                                             <p>
-                                                {search
-                                                    ? "No users match your search."
+                                                {search || presenceFilter !== "ALL"
+                                                    ? "No users match your filters."
                                                     : "There are no users registered under this company yet."}
                                             </p>
 

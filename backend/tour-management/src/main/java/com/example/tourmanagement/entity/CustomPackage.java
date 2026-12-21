@@ -35,9 +35,6 @@ public class CustomPackage {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private List<String> images = new ArrayList<>();
-    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true, optional = false)
-    @JoinColumn(name = "customer_id", nullable = false)
-    private CustomCustomer customer;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "custom_package_id", nullable = false, updatable = false)

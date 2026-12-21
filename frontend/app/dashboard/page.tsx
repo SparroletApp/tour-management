@@ -114,7 +114,7 @@ function Dashboard() {
 
     const quickActions = [
         {
-            title: "Create Tour",
+            title: "Create Group Tour",
             description: "Add a new tour package",
             icon: "bi-airplane",
             color: "tour",
@@ -128,11 +128,11 @@ function Dashboard() {
             path: "/forms/create",
         },
         {
-            title: "View Tours",
+            title: "Create Custom Tours",
             description: "Manage all tour packages",
             icon: "bi-globe",
             color: "view",
-            path: "/tours",
+            path: "/custom-tour/create",
         },
         {
             title: "View Forms",

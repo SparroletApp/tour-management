@@ -41,7 +41,9 @@ export default function CreateCustomTourPage() {
                 submitLabel="Create Custom Tour"
                 onSubmit={async (data) => {
                     try {
-                        await createCustomTour(data);
+                        // Return the created tour so the shared form
+                        // can obtain its generated ID.
+                        const createdTour = await createCustomTour(data);
 
                         Swal.fire({
                             toast: true,
@@ -56,6 +58,8 @@ export default function CreateCustomTourPage() {
                         setTimeout(() => {
                             router.push("/custom-tour");
                         }, 1000);
+
+                        return createdTour;
 
                     } catch (error) {
                         Swal.fire({

@@ -47,22 +47,15 @@ public class CustomTourService {
 
     @Transactional(readOnly = true)
     public PackageDto getByPackageCode(String packageCode) {
-
         if (packageCode == null || packageCode.isBlank()) {
             throw bad("Custom tour package code is required");
         }
-
-        CustomPackage p = repo.findByPackageCode(
-                packageCode.trim().toUpperCase()
-        ).orElseThrow(() ->
-                notFound("Custom tour package not found: " + packageCode)
-        );
-
-        // true means return complete itinerary details
+        CustomPackage p = repo.findByPackageCode(packageCode.trim().toUpperCase())
+                .orElseThrow(() -> notFound("Custom tour package not found: " + packageCode));
         return toDto(p, true);
     }
 
-    // Start from a group package, then edit it for this user
+    // Start from a group package, then edit it
     public PackageDto createFromPackage(Long tourId, PackageDto req) {
         TourPackage base = tourRepo.findById(tourId)
                 .orElseThrow(() -> notFound("Tour package not found"));
@@ -142,29 +135,23 @@ public class CustomTourService {
 
     public void delete(Long id) {
         CustomPackage p = find(id);
-        Set<String> keys = collectKeys(p);          // NEW: images to remove from Garage
+        Set<String> keys = collectKeys(p);
         repo.delete(p);
-        deleteAfterCommit(keys);                    // NEW
+        deleteAfterCommit(keys);
     }
 
     private void apply(PackageDto req, CustomPackage p) {
-        CustomerDto c = req.getCustomer();
-        if (c == null || blank(c.getFullName()) || blank(c.getPhone()))
-            throw bad("Customer name and phone are required");
         if (req.getStartDate() != null && req.getEndDate() != null
                 && req.getEndDate().isBefore(req.getStartDate()))
             throw bad("endDate cannot be before startDate");
 
-        Set<String> keysBefore = collectKeys(p);    // NEW: images currently stored
+        Set<String> keysBefore = collectKeys(p);
 
         BeanUtils.copyProperties(req, p, "id", "packageCode", "status", "totalPrice",
-                "customer", "days", "images");      // "images" added
-        if (req.getImages() != null) p.setImages(toKeys(req.getImages()));   // NEW
+                "days", "images");
+        if (req.getImages() != null) p.setImages(toKeys(req.getImages()));
 
-        if (p.getCustomer() == null) p.setCustomer(new CustomCustomer());
-        BeanUtils.copyProperties(c, p.getCustomer());
-
-        if (req.getDays() != null) {                // CHANGED: was "return" (null = keep existing itinerary)
+        if (req.getDays() != null) {   // null = keep existing itinerary
             p.getDays().clear();
             int number = 0;
             for (DayDto dd : req.getDays()) {
@@ -174,14 +161,14 @@ public class CustomTourService {
                 if (day.getDayNumber() == null) day.setDayNumber(number);
                 list(dd.getTravels()).forEach(x -> day.getTravels().add(copy(x, CustomTravel::new)));
 
-                list(dd.getStays()).forEach(x -> {              // CHANGED
+                list(dd.getStays()).forEach(x -> {
                     CustomStay s = copy(x, CustomStay::new);
-                    s.setImages(toKeys(x.getImages()));         // NEW
+                    s.setImages(toKeys(x.getImages()));
                     day.getStays().add(s);
                 });
-                list(dd.getActivities()).forEach(x -> {         // CHANGED
+                list(dd.getActivities()).forEach(x -> {
                     CustomActivity a = copy(x, CustomActivity::new);
-                    a.setImages(toKeys(x.getImages()));         // NEW
+                    a.setImages(toKeys(x.getImages()));
                     day.getActivities().add(a);
                 });
                 p.getDays().add(day);
@@ -196,7 +183,7 @@ public class CustomTourService {
                     .reduce(BigDecimal.ZERO, BigDecimal::add));
         }
 
-        // NEW: delete from Garage whatever is no longer referenced
+        // delete from Garage whatever is no longer referenced
         Set<String> removed = new HashSet<>(keysBefore);
         removed.removeAll(collectKeys(p));
         deleteAfterCommit(removed);
@@ -204,23 +191,22 @@ public class CustomTourService {
 
     private PackageDto toDto(CustomPackage p, boolean full) {
         PackageDto dto = new PackageDto();
-        BeanUtils.copyProperties(p, dto, "customer", "days", "images");   // "images" added
-        dto.setImages(toUrls(p.getImages()));                              // NEW
+        BeanUtils.copyProperties(p, dto, "days", "images");
+        dto.setImages(toUrls(p.getImages()));
         dto.setCompanyId(p.getCompany().getId());
-        dto.setCustomer(copy(p.getCustomer(), CustomerDto::new));
         if (full) {
             dto.setDays(p.getDays().stream().map(d -> {
                 DayDto dd = new DayDto();
                 BeanUtils.copyProperties(d, dd, "travels", "stays", "activities");
                 dd.setTravels(d.getTravels().stream().map(x -> copy(x, TravelDto::new)).toList());
-                dd.setStays(d.getStays().stream().map(x -> {            // CHANGED
+                dd.setStays(d.getStays().stream().map(x -> {
                     StayDto s = copy(x, StayDto::new);
-                    s.setImages(toUrls(x.getImages()));                 // NEW
+                    s.setImages(toUrls(x.getImages()));
                     return s;
                 }).toList());
-                dd.setActivities(d.getActivities().stream().map(x -> { // CHANGED
+                dd.setActivities(d.getActivities().stream().map(x -> {
                     ActivityDto a = copy(x, ActivityDto::new);
-                    a.setImages(toUrls(x.getImages()));                 // NEW
+                    a.setImages(toUrls(x.getImages()));
                     return a;
                 }).toList());
                 return dd;
@@ -230,7 +216,7 @@ public class CustomTourService {
     }
 
     // ------------------------------------------------------------------
-    // NEW: image helpers
+    // image helpers
     // ------------------------------------------------------------------
 
     /** Client URLs (or raw keys) -> object keys stored in DB. */
@@ -253,7 +239,7 @@ public class CustomTourService {
         return list(keys).stream().map(storage::getPublicUrl).filter(Objects::nonNull).toList();
     }
 
-    /** Public URL prefix, derived from the existing getPublicUrl (no change needed there). */
+    /** Public URL prefix, derived from the existing getPublicUrl. */
     private String urlPrefix() {
         String sample = storage.getPublicUrl("x");
         return sample.substring(0, sample.length() - 1);
@@ -294,7 +280,7 @@ public class CustomTourService {
 
     private static <T> T copy(Object source, Supplier<T> target) {
         T t = target.get();
-        BeanUtils.copyProperties(source, t, "id", "images");   // "images" added: handled explicitly
+        BeanUtils.copyProperties(source, t, "id", "images");
         return t;
     }
 

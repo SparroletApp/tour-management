@@ -18,16 +18,11 @@ function Coupons() {
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState("");
     const [companyId, setCompanyId] = useState<number | null>(null);
-
-    // CREATE / EDIT PAGE VISIBILITY
     const [showCreate, setShowCreate] = useState(false);
     const [editingCoupon, setEditingCoupon] = useState<Coupon | null>(null);
-
-    // PAGINATION
     const [currentPage, setCurrentPage] = useState(1);
     const [pageSize, setPageSize] = useState(10);
 
-    // TOAST
     const showToast = (
         icon: "success" | "error" | "warning",
         title: string
@@ -42,8 +37,6 @@ function Coupons() {
             timerProgressBar: true,
         });
     };
-
-    // LOAD COUPONS BY COMPANY
     const loadCoupons = useCallback(async (id: number) => {
         try {
             setLoading(true);
@@ -67,8 +60,6 @@ function Coupons() {
             setLoading(false);
         }
     }, []);
-
-    // GET COMPANY ID
     useEffect(() => {
         const storedCompanyId = sessionStorage.getItem("company_id");
         const id = Number(storedCompanyId);
@@ -91,8 +82,6 @@ function Coupons() {
         loadCoupons(id);
 
     }, [loadCoupons]);
-
-    // SEARCH
     const filteredCoupons = useMemo(() => {
         const value = search.toLowerCase().trim();
 
@@ -103,8 +92,6 @@ function Coupons() {
         );
 
     }, [coupons, search]);
-
-    // PAGINATION
     const totalPages = Math.ceil(filteredCoupons.length / pageSize);
 
     const paginatedCoupons = filteredCoupons.slice(
@@ -116,7 +103,6 @@ function Coupons() {
         setCurrentPage(1);
     }, [search, pageSize]);
 
-    // CREATE SUCCESS
     const handleCreateSuccess = async () => {
         setShowCreate(false);
 
@@ -126,8 +112,6 @@ function Coupons() {
 
         showToast("success", "Coupon created successfully.");
     };
-
-    // EDIT SUCCESS
     const handleEditSuccess = async () => {
         setEditingCoupon(null);
 
@@ -137,8 +121,6 @@ function Coupons() {
 
         showToast("success", "Coupon updated successfully.");
     };
-
-    // DELETE COUPON
     const handleDelete = async (coupon: Coupon) => {
         const result = await Swal.fire({
             title: "Delete Coupon?",
@@ -194,8 +176,6 @@ function Coupons() {
             );
         }
     };
-
-    // DATE FORMAT
     const formatDate = (date: string | null) => {
         if (!date) return "-";
 
@@ -207,8 +187,6 @@ function Coupons() {
             ? "-"
             : parsedDate.toLocaleDateString();
     };
-
-    // OPEN CREATE PAGE
     if (showCreate) {
         return (
             <CreateCoupons
@@ -218,7 +196,6 @@ function Coupons() {
         );
     }
 
-    // OPEN EDIT PAGE
     if (editingCoupon) {
         return (
             <EditCoupon
@@ -232,7 +209,6 @@ function Coupons() {
     return (
         <section className="coupons">
 
-            {/* HEADER */}
             <div className="coupons-header">
                 <div>
                     <h2>Coupons</h2>
@@ -249,10 +225,8 @@ function Coupons() {
                 </button>
             </div>
 
-            {/* COUPONS CARD */}
             <div className="coupons-card">
 
-                {/* TOOLBAR */}
                 <div className="coupons-toolbar">
 
                     <div className="coupon-search">
@@ -272,7 +246,6 @@ function Coupons() {
 
                 </div>
 
-                {/* TABLE */}
                 <div className="table-responsive">
                     <table className="table coupons-table">
 
@@ -365,7 +338,6 @@ function Coupons() {
                                         <td className="text-center">
                                             <div className="coupon-actions">
 
-                                                {/* EDIT */}
                                                 <button
                                                     type="button"
                                                     className="coupon-edit-btn"
@@ -376,8 +348,6 @@ function Coupons() {
                                                 >
                                                     <i className="bi bi-pencil-square"></i>
                                                 </button>
-
-                                                {/* DELETE */}
                                                 <button
                                                     type="button"
                                                     className="coupon-delete-btn"
@@ -398,8 +368,6 @@ function Coupons() {
                         </tbody>
                     </table>
                 </div>
-
-                {/* PAGINATION */}
                 {!loading && filteredCoupons.length > 0 && (
                     <div className="coupons-pagination">
 

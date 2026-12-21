@@ -1,7 +1,4 @@
 
-/* =========================================
-   EDIT COUPON PAGE
-========================================= */
 
 .edit-coupon-page {
     width: 100%;
@@ -23,10 +20,6 @@
     }
 }
 
-/* =========================================
-   PAGE HEADING
-========================================= */
-
 .edit-coupon-page-heading {
     display: flex;
     justify-content: space-between;
@@ -47,10 +40,6 @@
     color: #82918d;
     margin: 0;
 }
-
-/* =========================================
-   BACK BUTTON
-========================================= */
 
 .edit-coupon-back {
     display: inline-flex;
@@ -84,10 +73,6 @@
     cursor: not-allowed;
 }
 
-/* =========================================
-   FORM CONTAINER
-========================================= */
-
 .edit-coupon-container {
     width: 100%;
     background: #ffffff;
@@ -96,10 +81,6 @@
     overflow: hidden;
     box-shadow: 0 3px 15px rgba(6, 78, 69, 0.04);
 }
-
-/* =========================================
-   FORM HEADER
-========================================= */
 
 .edit-coupon-container .edit-coupon-header {
     display: flex;
@@ -123,10 +104,6 @@
     margin: 0;
 }
 
-/* =========================================
-   FORM BODY
-========================================= */
-
 .edit-coupon-body {
     padding: 28px 26px;
 }
@@ -140,10 +117,6 @@
     margin-bottom: 22px;
 }
 
-/* =========================================
-   LABELS
-========================================= */
-
 .edit-coupon-field label {
     display: block;
     font-size: 13px;
@@ -156,10 +129,6 @@
     color: #dc3545;
     font-weight: 700;
 }
-
-/* =========================================
-   INPUT FIELDS
-========================================= */
 
 .edit-coupon-field > input,
 .edit-coupon-field > select,
@@ -197,18 +166,10 @@
     box-shadow: 0 0 0 3px rgba(6, 78, 69, 0.09);
 }
 
-/* =========================================
-   COUPON CODE
-========================================= */
-
 .edit-coupon-field input[type="text"] {
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
-
-/* =========================================
-   PERCENTAGE FIELD
-========================================= */
 
 .edit-coupon-percentage {
     position: relative;
@@ -230,18 +191,10 @@
     pointer-events: none;
 }
 
-/* =========================================
-   SELECT FIELD
-========================================= */
-
 .edit-coupon-field select {
     cursor: pointer;
     appearance: auto;
 }
-
-/* =========================================
-   HELPER TEXT
-========================================= */
 
 .edit-coupon-field small {
     display: block;
@@ -251,10 +204,6 @@
     color: #82918d;
     font-weight: 400;
 }
-
-/* =========================================
-   DISABLED USED COUNT FIELD
-========================================= */
 
 .edit-coupon-field input:disabled,
 .edit-coupon-field input[readonly] {
@@ -271,17 +220,9 @@
     box-shadow: none;
 }
 
-/* =========================================
-   DATE INPUT
-========================================= */
-
 .edit-coupon-field input[type="date"] {
     cursor: pointer;
 }
-
-/* =========================================
-   NUMBER INPUT
-========================================= */
 
 .edit-coupon-field input[type="number"] {
     appearance: textfield;
@@ -294,10 +235,6 @@
     margin: 0;
 }
 
-/* =========================================
-   FORM FOOTER
-========================================= */
-
 .edit-coupon-footer {
     display: flex;
     justify-content: flex-end;
@@ -307,10 +244,6 @@
     background: #ffffff;
     border-top: 1px solid #edf1ef;
 }
-
-/* =========================================
-   CANCEL BUTTON
-========================================= */
 
 .edit-coupon-cancel {
     display: inline-flex;
@@ -332,10 +265,6 @@
     background: #e6eeea;
     color: #344a44;
 }
-
-/* =========================================
-   UPDATE BUTTON
-========================================= */
 
 .edit-coupon-submit {
     display: inline-flex;
@@ -369,19 +298,11 @@
     font-size: 15px;
 }
 
-/* =========================================
-   LOADING SPINNER
-========================================= */
-
 .edit-coupon-submit .spinner-border {
     width: 15px;
     height: 15px;
     border-width: 2px;
 }
-
-/* =========================================
-   DISABLED BUTTONS
-========================================= */
 
 .edit-coupon-cancel:disabled,
 .edit-coupon-submit:disabled {
@@ -390,10 +311,6 @@
     transform: none;
     box-shadow: none;
 }
-
-/* =========================================
-   TABLET RESPONSIVE
-========================================= */
 
 @media (max-width: 991px) {
     .edit-coupon-page {
@@ -408,10 +325,6 @@
         font-size: 22px;
     }
 }
-
-/* =========================================
-   MOBILE RESPONSIVE
-========================================= */
 
 @media (max-width: 576px) {
     .edit-coupon-page {
@@ -482,9 +395,6 @@
     }
 }
 
-/* =========================================
-   SMALL MOBILE
-========================================= */
 
 @media (max-width: 360px) {
     .edit-coupon-page {

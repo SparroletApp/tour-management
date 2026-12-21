@@ -5,8 +5,6 @@
     color: #263c38;
 }
 
-/* Header */
-
 .coupons-header {
     display: flex;
     align-items: center;
@@ -45,8 +43,6 @@
 .coupon-add-btn:hover {
     background: #043c35;
 }
-
-/* Main card */
 
 .coupons-card {
     background: #fff;
@@ -102,8 +98,6 @@
     margin-left: 4px;
 }
 
-/* Table */
-
 .coupons-table {
     margin-bottom: 0;
     vertical-align: middle;
@@ -150,8 +144,6 @@
     font-size: 14px;
 }
 
-/* Actions */
-
 .coupon-actions {
     display: flex;
     align-items: center;
@@ -190,8 +182,6 @@
     background: #dc3545;
 }
 
-/* Empty and loading */
-
 .coupon-empty {
     text-align: center;
     padding: 55px 15px !important;
@@ -207,8 +197,6 @@
     margin: 12px 0 0;
     font-size: 13px;
 }
-
-/* Pagination */
 
 .coupons-pagination {
     display: flex;
@@ -262,8 +250,6 @@
     opacity: 0.4;
     cursor: not-allowed;
 }
-
-/* Modal */
 
 .coupon-modal-overlay {
     position: fixed;
@@ -438,8 +424,6 @@
     opacity: 0.6;
     cursor: not-allowed;
 }
-
-/* Responsive */
 
 @media (max-width: 768px) {
     .coupons {

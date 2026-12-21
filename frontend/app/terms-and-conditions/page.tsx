@@ -108,10 +108,7 @@ function Terms() {
     return (
         <section className="terms-page">
 
-            {/* Create Terms */}
             <CreateTerms onCreated={() => fetchTerms()} />
-
-            {/* Terms Table */}
             <div className="terms-table-card">
 
                 <div className="terms-table-heading">
@@ -202,13 +199,11 @@ function Terms() {
                                         <td>
                                             <div className="terms-actions">
 
-                                                {/* Edit */}
                                                 <EditTerms
                                                     term={item}
                                                     onUpdated={() => fetchTerms()}
                                                 />
 
-                                                {/* Delete */}
                                                 <button
                                                     type="button"
                                                     className="terms-delete-btn"

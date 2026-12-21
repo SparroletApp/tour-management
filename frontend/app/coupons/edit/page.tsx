@@ -39,14 +39,12 @@ function EditCoupon({
             : ""
     );
 
-    // EDITABLE USED COUNT
     const [usedCount, setUsedCount] = useState(
         String(coupon.usedCount ?? 0)
     );
 
     const [saving, setSaving] = useState(false);
 
-    // UPDATE FORM WHEN COUPON CHANGES
     useEffect(() => {
         setCouponCode(coupon.couponCode);
         setPercentage(String(coupon.percentage));
@@ -63,7 +61,6 @@ function EditCoupon({
 
     }, [coupon]);
 
-    // TOAST
     const showToast = (
         icon: "success" | "error" | "warning" | "info",
         title: string
@@ -79,7 +76,6 @@ function EditCoupon({
         });
     };
 
-    // UPDATE COUPON
     const handleSubmit = async (
         e: React.FormEvent<HTMLFormElement>
     ) => {
@@ -88,7 +84,6 @@ function EditCoupon({
         const value = Number(percentage);
         const trimmedCode = couponCode.trim().toUpperCase();
 
-        // GET COMPANY ID
         const storedCompanyId = sessionStorage.getItem("company_id");
 
         if (!storedCompanyId) {

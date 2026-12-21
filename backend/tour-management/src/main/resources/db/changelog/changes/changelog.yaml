@@ -291,3 +291,36 @@ databaseChangeLog:
         - sqlFile:
             path: sql/alter_form_submission_add_package_id.sql
             relativeToChangelogFile: true
+
+  - changeSet:
+      id: create_customise_table
+      author: amrutha
+      changes:
+        - sqlFile:
+            path: sql/create_customise_table.sql
+            relativeToChangelogFile: true
+
+
+  - changeSet:
+      id: alter_custom_activity_add_image
+      author: amrutha
+      changes:
+        - sqlFile:
+            path: sql/alter_custom_activity_add_image.sql
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: alter_custom_package_add_images
+      author: amrutha
+      changes:
+        - sqlFile:
+            path: sql/alter_custom_package_add_images.sql
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: alter_custom_hotel_add_images
+      author: amrutha
+      changes:
+        - sqlFile:
+            path: sql/alter_custom_hotel_add_images.sql
+            relativeToChangelogFile: true

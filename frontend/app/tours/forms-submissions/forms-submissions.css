@@ -188,9 +188,6 @@
     color: #fff;
 }
 
-
-/* HEADER ACTIONS */
-
 .submissions-header-actions {
     display: flex;
     align-items: center;
@@ -216,8 +213,6 @@
     background: #146c43 !important;
 }
 
-/* EXPORT MODAL OVERLAY */
-
 .export-modal-overlay {
     position: fixed;
     inset: 0;
@@ -230,8 +225,6 @@
     z-index: 9999;
     overflow-y: auto;
 }
-
-/* EXPORT MODAL */
 
 .export-modal {
     background: #fff;
@@ -257,8 +250,6 @@
         transform: translateY(0) scale(1);
     }
 }
-
-/* MODAL HEADER */
 
 .export-modal-header {
     padding: 23px 25px;
@@ -305,8 +296,6 @@
     background: #e4e7eb;
 }
 
-/* SELECTION INFO */
-
 .export-selection-info {
     padding: 15px 25px;
     background: #f8fafc;
@@ -345,8 +334,6 @@
 .export-selection-info button:hover {
     text-decoration: underline;
 }
-
-/* COLUMN LIST */
 
 .export-column-list {
     padding: 18px 25px;
@@ -416,8 +403,6 @@
     display: block;
 }
 
-/* MODAL FOOTER */
-
 .export-modal-footer {
     padding: 17px 25px;
     border-top: 1px solid #e9edf2;
@@ -466,7 +451,6 @@
     cursor: not-allowed;
 }
 
-/* RESPONSIVE */
 
 @media (max-width: 600px) {
     .submissions-header-actions {

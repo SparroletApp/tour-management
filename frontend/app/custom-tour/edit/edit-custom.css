@@ -1,0 +1,193 @@
+
+.trip-create {
+    width: 100%;
+    min-height: 100vh;
+    padding: 28px;
+    background: #f8fafc;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+.trip-create > nav {
+    margin-bottom: 20px;
+}
+
+.trip-create h2 {
+    margin: 0 0 22px;
+    color: #064e45;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.trip-create form {
+    width: 100%;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+}
+
+.trip-create label {
+    display: block;
+    margin-bottom: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+
+.trip-create input,
+.trip-create select,
+.trip-create textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #dbe3e9;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trip-create textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.trip-create input:focus,
+.trip-create select:focus,
+.trip-create textarea:focus {
+    border-color: #064e45;
+    box-shadow: 0 0 0 3px rgba(6, 78, 69, 0.09);
+}
+
+.trip-create input::placeholder,
+.trip-create textarea::placeholder {
+    color: #94a3b8;
+}
+
+.trip-create form > div {
+    margin-bottom: 18px;
+}
+
+.trip-create button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+
+.trip-create button[type="submit"] {
+    min-height: 42px;
+    padding: 10px 22px;
+    border: 1px solid #064e45;
+    border-radius: 7px;
+    background: #064e45;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.trip-create button[type="submit"]:hover {
+    border-color: #043c35;
+    background: #043c35;
+    box-shadow: 0 4px 12px rgba(6, 78, 69, 0.15);
+}
+
+.trip-create button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.trip-create .edit-tour-error {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.trip-create .edit-tour-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 180px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.edit-tour-spinner {
+    width: 25px;
+    height: 25px;
+    border: 3px solid #dcebe7;
+    border-top-color: #064e45;
+    border-radius: 50%;
+    animation: editTourSpin 0.8s linear infinite;
+}
+
+@keyframes editTourSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 992px) {
+    .trip-create {
+        padding: 22px;
+    }
+
+    .trip-create form {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .trip-create {
+        padding: 16px;
+    }
+
+    .trip-create h2 {
+        font-size: 22px;
+    }
+
+    .trip-create form {
+        padding: 18px;
+        border-radius: 9px;
+    }
+
+    .trip-create button[type="submit"] {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .trip-create {
+        padding: 12px;
+    }
+
+    .trip-create h2 {
+        font-size: 20px;
+    }
+
+    .trip-create form {
+        padding: 14px;
+    }
+
+    .trip-create input,
+    .trip-create select,
+    .trip-create textarea {
+        font-size: 13px;
+    }
+}

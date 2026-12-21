@@ -109,7 +109,6 @@ function CreateTerms({ onCreated }: CreateTermsProps) {
             return;
         }
 
-        // Remove HTML tags to validate actual editor content.
         const plainDescription = formData.description
             .replace(/<[^>]*>/g, "")
             .replace(/&nbsp;/gi, " ")

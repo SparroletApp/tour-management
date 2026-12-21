@@ -63,8 +63,6 @@ export default function PublicFormPage() {
         try {
             setLoading(true);
             setError("");
-
-            // Always clear previous form and coupon state
             setCoupon(null);
             setAppliedCouponCode(null);
             setTourCode("");
@@ -84,7 +82,6 @@ export default function PublicFormPage() {
 
             setTourCode(urlTourCode);
 
-            // Validate only when a coupon code is explicitly present in the URL
             if (linkCode) {
                 try {
                     const res = await couponService.validate({
@@ -135,7 +132,6 @@ export default function PublicFormPage() {
                     if (packageData) {
                         setFormCoverImage(imageUrl(packageData.coverImageUrl));
 
-                        // Tour code is independent of coupon code
                         setTourCode(packageData.tourCode || "");
 
                         if (packageData.companyId) {

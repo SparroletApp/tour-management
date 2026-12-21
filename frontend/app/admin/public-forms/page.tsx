@@ -78,7 +78,6 @@ function PublicForm() {
         setShowEdit(true);
     };
 
-    // UPDATE FORM
     const handleUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
@@ -128,7 +127,6 @@ function PublicForm() {
         }
     };
 
-    // DELETE FORM
     const handleDelete = async (id: number) => {
 
         const result = await Swal.fire({

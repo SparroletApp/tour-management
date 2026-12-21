@@ -85,7 +85,6 @@ function Tours() {
         return `${baseUrl}/tour-details/${tourCode}`;
     };
 
-    // Copy without coupon
     const handleCopyLink = async (tour: TourPackage) => {
         try {
             const link = getTourShareLink(tour);

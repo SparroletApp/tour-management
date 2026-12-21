@@ -1,7 +1,4 @@
 
-/* =========================================
-   CREATE COUPON PAGE
-========================================= */
 
 .create-coupon-page {
     width: 100%;
@@ -22,10 +19,6 @@
         transform: translateY(0);
     }
 }
-
-/* =========================================
-   PAGE HEADING
-========================================= */
 
 .create-coupon-page-heading {
     display: flex;
@@ -80,10 +73,6 @@
     cursor: not-allowed;
 }
 
-/* =========================================
-   COUPON FORM CONTAINER
-========================================= */
-
 .create-coupon-container {
     width: 100%;
     background: #ffffff;
@@ -92,10 +81,6 @@
     overflow: hidden;
     box-shadow: 0 3px 15px rgba(6, 78, 69, 0.04);
 }
-
-/* =========================================
-   FORM HEADER
-========================================= */
 
 .create-coupon-container .create-coupon-header {
     display: flex;
@@ -118,10 +103,6 @@
     color: #82918d;
     margin: 0;
 }
-
-/* =========================================
-   FORM BODY
-========================================= */
 
 .create-coupon-body {
     padding: 28px 26px;
@@ -148,10 +129,6 @@
     color: #dc3545;
     font-weight: 700;
 }
-
-/* =========================================
-   INPUT FIELDS
-========================================= */
 
 .create-coupon-field > input,
 .create-coupon-field > select,
@@ -189,18 +166,10 @@
     box-shadow: 0 0 0 3px rgba(6, 78, 69, 0.09);
 }
 
-/* =========================================
-   COUPON CODE INPUT
-========================================= */
-
 .create-coupon-field input[type="text"] {
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
-
-/* =========================================
-   PERCENTAGE INPUT
-========================================= */
 
 .create-coupon-percentage {
     position: relative;
@@ -222,18 +191,10 @@
     pointer-events: none;
 }
 
-/* =========================================
-   SELECT FIELD
-========================================= */
-
 .create-coupon-field select {
     cursor: pointer;
     appearance: auto;
 }
-
-/* =========================================
-   HELPER TEXT
-========================================= */
 
 .create-coupon-field small {
     display: block;
@@ -244,10 +205,6 @@
     font-weight: 400;
 }
 
-/* =========================================
-   FORM FOOTER
-========================================= */
-
 .create-coupon-footer {
     display: flex;
     justify-content: flex-end;
@@ -257,10 +214,6 @@
     background: #ffffff;
     border-top: 1px solid #edf1ef;
 }
-
-/* =========================================
-   CANCEL BUTTON
-========================================= */
 
 .create-coupon-cancel {
     display: inline-flex;
@@ -282,10 +235,6 @@
     background: #e6eeea;
     color: #344a44;
 }
-
-/* =========================================
-   CREATE BUTTON
-========================================= */
 
 .create-coupon-submit {
     display: inline-flex;
@@ -325,10 +274,6 @@
     border-width: 2px;
 }
 
-/* =========================================
-   DISABLED BUTTONS
-========================================= */
-
 .create-coupon-cancel:disabled,
 .create-coupon-submit:disabled {
     opacity: 0.55;
@@ -337,17 +282,9 @@
     box-shadow: none;
 }
 
-/* =========================================
-   DATE INPUT
-========================================= */
-
 .create-coupon-field input[type="date"] {
     cursor: pointer;
 }
-
-/* =========================================
-   NUMBER INPUT
-========================================= */
 
 .create-coupon-field input[type="number"] {
     appearance: textfield;
@@ -359,10 +296,6 @@
     -webkit-appearance: none;
     margin: 0;
 }
-
-/* =========================================
-   TABLET RESPONSIVE
-========================================= */
 
 @media (max-width: 991px) {
     .create-coupon-page {
@@ -377,10 +310,6 @@
         font-size: 22px;
     }
 }
-
-/* =========================================
-   MOBILE RESPONSIVE
-========================================= */
 
 @media (max-width: 576px) {
     .create-coupon-page {
@@ -450,10 +379,6 @@
         font-size: 12px;
     }
 }
-
-/* =========================================
-   SMALL MOBILE
-========================================= */
 
 @media (max-width: 360px) {
     .create-coupon-page {

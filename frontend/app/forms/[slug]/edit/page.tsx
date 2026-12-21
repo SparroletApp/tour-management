@@ -81,9 +81,6 @@ export default function EditForm() {
 
                 const [formResponse, packageResponse] = await Promise.all([
                     formBuilderService.forms.getBySlug({ slug }),
-
-                    // Get all company packages so existing assignments
-                    // are also available for editing.
                     tourPackageService.getByCompanyId(currentCompanyId)
                 ]);
 
@@ -106,7 +103,6 @@ export default function EditForm() {
                         : ""
                 );
 
-                // Restore previously selected packages
                 const existingPackageIds = formData.packageIds || [];
 
                 const existingPackages = packageData.filter(
@@ -138,7 +134,6 @@ export default function EditForm() {
         loadData();
     }, [slug]);
 
-    // Filter available packages
     const filteredPackages = useMemo(() => {
         const search = packageSearch.trim().toLowerCase();
 
@@ -157,7 +152,6 @@ export default function EditForm() {
         });
     }, [packages, packageSearch, selectedPackages]);
 
-    // Select package
     const handlePackageSelect = (pkg: TourPackage) => {
         if (!pkg.id) return;
 
@@ -173,14 +167,12 @@ export default function EditForm() {
         setShowPackageDropdown(false);
     };
 
-    // Remove selected package
     const handleRemovePackage = (packageId: number) => {
         setSelectedPackages((previous) =>
             previous.filter((pkg) => pkg.id !== packageId)
         );
     };
 
-    // Update form
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
@@ -308,7 +300,6 @@ export default function EditForm() {
 
                 <form className="edit-form-card" onSubmit={handleSubmit}>
 
-                    {/* Multiple Package Selection */}
                     <div className="form-field package-search-field"   ref={packageSearchRef}>
                         <label>
                             Select Tour Packages <span>*</span>
@@ -388,8 +379,6 @@ export default function EditForm() {
                                 </div>
                             )}
                         </div>
-
-                        {/* Selected Packages */}
                         {selectedPackages.length > 0 && (
                             <div className="selected-packages-container">
 
@@ -438,7 +427,6 @@ export default function EditForm() {
                         )}
                     </div>
 
-                    {/* Form Title */}
                     <div className="form-field">
                         <label>Form Title *</label>
 
@@ -451,7 +439,6 @@ export default function EditForm() {
                         />
                     </div>
 
-                    {/* Description */}
                     <div className="form-field">
                         <label>Description</label>
 
@@ -465,7 +452,6 @@ export default function EditForm() {
                         />
                     </div>
 
-                    {/* Expiry Date */}
                     <div className="form-field">
                         <label>Expiry Date</label>
 
@@ -478,7 +464,6 @@ export default function EditForm() {
                         />
                     </div>
 
-                    {/* Multiple Submissions */}
                     <label className="form-checkbox">
                         <input
                             type="checkbox"
@@ -491,7 +476,6 @@ export default function EditForm() {
                         Allow multiple submissions
                     </label>
 
-                    {/* Actions */}
                     <div className="edit-form-actions">
 
                         <button

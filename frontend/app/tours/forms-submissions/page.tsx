@@ -230,7 +230,6 @@ export default function FormSubmissions() {
             ...rows.map((row) => row.join(","))
         ].join("\r\n");
 
-        // UTF-8 BOM for proper Excel compatibility
         const blob = new Blob(
             ["\uFEFF" + csvContent],
             { type: "text/csv;charset=utf-8;" }
@@ -402,7 +401,6 @@ export default function FormSubmissions() {
                 </div>
             )}
 
-            {/* EXPORT COLUMN SELECTION MODAL */}
 
             {showExportModal && (
                 <div

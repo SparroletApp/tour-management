@@ -100,4 +100,9 @@ public class GarageStorageService {
 
         s3Client.deleteObject(request);
     }
+
+    public String getUrl(String objectKey) {
+        if (objectKey == null || objectKey.isBlank()) return null;
+        return publicBaseUrl.replaceAll("/+$", "") + "/" + objectKey;
+    }
 }

@@ -4,7 +4,7 @@ spring:
     name: tourmanagement
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/tour_management
+    url: jdbc:postgresql://localhost:5432/tour_managemen
     username: postgres
     password: root
 

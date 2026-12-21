@@ -324,3 +324,19 @@ databaseChangeLog:
         - sqlFile:
             path: sql/alter_custom_hotel_add_images.sql
             relativeToChangelogFile: true
+
+  - changeSet:
+      id: alter_custom_customerds_add_packageids
+      author: amrutha
+      changes:
+        - sqlFile:
+            path: sql/alter_custom_customerds_add_packageids.sql
+            relativeToChangelogFile: true
+
+  - changeSet:
+      id: alter_custom_customers_drop_custom_pckages
+      author: amrutha
+      changes:
+        - sqlFile:
+            path: sql/alter_custom_customers_drop_custom_pckages.sql
+            relativeToChangelogFile: true

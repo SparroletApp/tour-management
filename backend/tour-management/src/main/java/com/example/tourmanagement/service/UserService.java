@@ -24,4 +24,10 @@ public interface UserService {
     String deleteUser(UserIdDto request);
 
     String resetPassword(ResetPasswordDto request);
+
+    void logout(String email);
+
+    void heartbeat(String email, boolean active);
+
+    List<UserPresenceDto> getAllUsersPresence(String requesterEmail);
 }

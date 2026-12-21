@@ -1,0 +1,3 @@
+ALTER TABLE users
+    ADD COLUMN last_seen TIMESTAMP NULL,
+    ADD COLUMN last_activity TIMESTAMP NULL;

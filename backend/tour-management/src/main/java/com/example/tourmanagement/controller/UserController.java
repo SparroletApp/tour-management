@@ -4,6 +4,7 @@ import com.example.tourmanagement.dto.companydto.CompanyIdDto;
 import com.example.tourmanagement.dto.userdto.*;
 import com.example.tourmanagement.service.UserService;
 
+import com.google.api.Authentication;
 import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
@@ -11,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -60,6 +62,27 @@ public class UserController {
             @RequestBody UserUpdateDto request) {
 
         return ResponseEntity.ok(userService.updateUser(request));
+    }
+    @PostMapping("/heartbeat")
+    public ResponseEntity<Void> heartbeat(Principal principal,
+                                          @RequestBody HeartBeatDto body) {
+
+        userService.heartbeat(principal.getName(),
+                Boolean.TRUE.equals(body.getActive()));
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(Principal principal) {
+
+        userService.logout(principal.getName());
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/presence")
+    public ResponseEntity<List<UserPresenceDto>> presence(Principal principal) {
+
+        return ResponseEntity.ok(userService.getAllUsersPresence(principal.getName()));
     }
 
 

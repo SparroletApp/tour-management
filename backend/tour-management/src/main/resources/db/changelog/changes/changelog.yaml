@@ -340,3 +340,11 @@ databaseChangeLog:
         - sqlFile:
             path: sql/alter_custom_customers_drop_custom_pckages.sql
             relativeToChangelogFile: true
+
+  - changeSet:
+      id: alter_user_add_lastseen
+      author: amrutha
+      changes:
+        - sqlFile:
+            path: sql/alter_user_add_lastseen.sql
+            relativeToChangelogFile: true

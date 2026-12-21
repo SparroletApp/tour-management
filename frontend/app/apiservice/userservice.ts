@@ -1,4 +1,5 @@
 import api from "./apiservice";
+export type PresenceStatus = "ACTIVE" | "IDLE" | "OFFLINE";
 
 export interface UserCreateDto {
     name: string;
@@ -30,12 +31,15 @@ export interface UserResponseDto {
     name: string;
     email: string;
     phone?: string;
-    password:string;
+    password: string;
     role: string;
     status: boolean;
     companyId?: number;
     companyName?: string;
     createdAt?: string;
+    presenceStatus?: PresenceStatus;
+    lastSeen?: string;
+    lastActivity?: string;
 }
 
 export interface SendPasswordOtpDto {
@@ -81,10 +85,17 @@ const userService = {
         return await api.post("/api/user/get-by-id", data);
     },
 
-        sendPasswordOtp: async (data: SendPasswordOtpDto): Promise<string> => {
+    sendPasswordOtp: async (data: SendPasswordOtpDto): Promise<string> => {
         return await api.post("/api/user/send-password-otp", data);
     },
 
+    heartbeat: async (active: boolean): Promise<void> => {
+        return await api.post("/api/user/heartbeat", { active });
+    },
+
+    logout: async (): Promise<void> => {
+        return await api.post("/api/user/logout", {});
+    },
     verifyPasswordOtp: async (data: VerifyPasswordOtpDto): Promise<string> => {
         return await api.post("/api/user/verify-password-otp", data);
     },

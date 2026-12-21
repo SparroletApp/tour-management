@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -8,13 +7,31 @@ import "./user-lists.css";
 import userService, { UserResponseDto } from "../apiservice/userservice";
 import { useRouter } from "next/navigation";
 
+const PRESENCE_LABEL: Record<string, string> = {
+    ACTIVE: "Active now",
+    IDLE: "Idle (app open, not used)",
+    OFFLINE: "Offline",
+};
+
+const formatLastSeen = (value?: string) =>
+    value
+        ? new Date(value).toLocaleString("en-IN", {
+              day: "2-digit",
+              month: "short",
+              hour: "2-digit",
+              minute: "2-digit",
+          })
+        : "Never";
+
 function UserLists() {
     const [users, setUsers] = useState<UserResponseDto[]>([]);
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState("");
     const [roleFilter, setRoleFilter] = useState("ALL");
     const [statusFilter, setStatusFilter] = useState("ALL");
+    const [presenceFilter, setPresenceFilter] = useState("ALL");
     const router = useRouter();
+
     const getCompanyId = () => {
         if (typeof window === "undefined") return null;
 
@@ -30,19 +47,21 @@ function UserLists() {
         router.push("/user-lists/edit");
     };
 
-    const fetchUsers = useCallback(async () => {
+    const fetchUsers = useCallback(async (silent = false) => {
         try {
-            setLoading(true);
+            if (!silent) setLoading(true);
 
             const companyId = getCompanyId();
 
             if (!companyId) {
                 setUsers([]);
-                Swal.fire({
-                    icon: "warning",
-                    title: "Company Not Found",
-                    text: "Company ID is missing from session storage.",
-                });
+                if (!silent) {
+                    Swal.fire({
+                        icon: "warning",
+                        title: "Company Not Found",
+                        text: "Company ID is missing from session storage.",
+                    });
+                }
                 return;
             }
 
@@ -54,18 +73,22 @@ function UserLists() {
         } catch (error) {
             console.error("Error fetching users:", error);
 
-            Swal.fire({
-                icon: "error",
-                title: "Failed",
-                text: "Unable to load users. Please try again.",
-            });
+            if (!silent) {
+                Swal.fire({
+                    icon: "error",
+                    title: "Failed",
+                    text: "Unable to load users. Please try again.",
+                });
+            }
         } finally {
-            setLoading(false);
+            if (!silent) setLoading(false);
         }
     }, []);
 
     useEffect(() => {
         fetchUsers();
+        const timer = setInterval(() => fetchUsers(true), 15000);
+        return () => clearInterval(timer);
     }, [fetchUsers]);
 
     const filteredUsers = useMemo(() => {
@@ -86,9 +109,18 @@ function UserLists() {
                 (statusFilter === "ACTIVE" && user.status) ||
                 (statusFilter === "INACTIVE" && !user.status);
 
-            return matchesSearch && matchesRole && matchesStatus;
+            const matchesPresence =
+                presenceFilter === "ALL" ||
+                (user.presenceStatus ?? "OFFLINE") === presenceFilter;
+
+            return (
+                matchesSearch &&
+                matchesRole &&
+                matchesStatus &&
+                matchesPresence
+            );
         });
-    }, [users, search, roleFilter, statusFilter]);
+    }, [users, search, roleFilter, statusFilter, presenceFilter]);
 
     const handleDelete = async (id: number) => {
         const result = await Swal.fire({
@@ -130,6 +162,9 @@ function UserLists() {
     const activeCount = users.filter((user) => user.status).length;
     const inactiveCount = users.length - activeCount;
 
+    const onlineCount = users.filter((u) => u.presenceStatus === "ACTIVE").length;
+    const idleCount = users.filter((u) => u.presenceStatus === "IDLE").length;
+
     return (
         <div className="user-lists-page">
 
@@ -150,7 +185,7 @@ function UserLists() {
 
                     <button
                         className="user-refresh-btn"
-                        onClick={fetchUsers}
+                        onClick={() => fetchUsers()}
                         disabled={loading}
                     >
                         <i className="bi bi-arrow-clockwise"></i>
@@ -189,6 +224,26 @@ function UserLists() {
                         <h3>{inactiveCount}</h3>
                     </div>
                 </div>
+
+                <div className="user-stat-card">
+                    <div className="user-stat-icon active">
+                        <i className="bi bi-circle-fill"></i>
+                    </div>
+                    <div>
+                        <span>Active Now</span>
+                        <h3>{onlineCount}</h3>
+                    </div>
+                </div>
+
+                <div className="user-stat-card">
+                    <div className="user-stat-icon inactive">
+                        <i className="bi bi-hourglass-split"></i>
+                    </div>
+                    <div>
+                        <span>Idle</span>
+                        <h3>{idleCount}</h3>
+                    </div>
+                </div>
             </div>
 
             <div className="user-list-container">
@@ -222,6 +277,16 @@ function UserLists() {
                         <option value="ACTIVE">Active</option>
                         <option value="INACTIVE">Inactive</option>
                     </select>
+
+                    <select
+                        value={presenceFilter}
+                        onChange={(e) => setPresenceFilter(e.target.value)}
+                    >
+                        <option value="ALL">All Presence</option>
+                        <option value="ACTIVE">Active now</option>
+                        <option value="IDLE">Idle</option>
+                        <option value="OFFLINE">Offline</option>
+                    </select>
                 </div>
 
                 <div className="user-table-heading">
@@ -241,6 +306,8 @@ function UserLists() {
                                 <th>Phone</th>
                                 <th>Role</th>
                                 <th>Status</th>
+                                <th>Presence</th>
+                                <th>Last Seen</th>
                                 <th>Created Date</th>
                                 <th>Action</th>
                             </tr>
@@ -249,14 +316,14 @@ function UserLists() {
                         <tbody>
                             {loading ? (
                                 <tr>
-                                    <td colSpan={8} className="user-empty">
+                                    <td colSpan={10} className="user-empty">
                                         <div className="user-loader"></div>
                                         Loading users...
                                     </td>
                                 </tr>
                             ) : filteredUsers.length === 0 ? (
                                 <tr>
-                                    <td colSpan={8} className="user-empty">
+                                    <td colSpan={10} className="user-empty">
                                         <i className="bi bi-people"></i>
                                         <p>No users found</p>
                                     </td>
@@ -289,6 +356,17 @@ function UserLists() {
                                                 {user.status ? "Active" : "Inactive"}
                                             </span>
                                         </td>
+
+                                        <td>
+                                            <span
+                                                className={`presence presence-${(user.presenceStatus ?? "OFFLINE").toLowerCase()}`}
+                                            >
+                                                <span className="presence-dot"></span>
+                                                {PRESENCE_LABEL[user.presenceStatus ?? "OFFLINE"]}
+                                            </span>
+                                        </td>
+
+                                        <td>{formatLastSeen(user.lastSeen)}</td>
 
                                         <td>
                                             {user.createdAt

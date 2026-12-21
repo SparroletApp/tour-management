@@ -42,5 +42,11 @@ public class User extends BaseEntity {
     @JoinColumn(name = "company_id")
     private CompanyEntity company;
 
+    @Column(name = "last_seen")
+    private LocalDateTime lastSeen;       // app is open (heartbeat)
+
+    @Column(name = "last_activity")
+    private LocalDateTime lastActivity;   // user really used the app
+
 
 }

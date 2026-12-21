@@ -77,7 +77,6 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public AuthResponseDto login(LoginUserDto request) {
 
         User user = userRepository.findByEmail(request.getEmail())
@@ -91,11 +90,15 @@ public class UserServiceImpl implements UserService {
             throw new RuntimeException("Invalid email or password");
         }
 
+        LocalDateTime now = LocalDateTime.now();
+        user.setLastSeen(now);
+        user.setLastActivity(now);
+        userRepository.save(user);
+
         String token = jwtService.generateToken(user.getEmail());
 
         return buildAuthResponse(user, token, "Login successful");
     }
-
 
     @Override
     public String sendPasswordOtp(SendPasswordOtpDto request) {
@@ -148,7 +151,6 @@ public class UserServiceImpl implements UserService {
             );
         }
     }
-
 
     @Override
     public String verifyPasswordOtp(VerifyPasswordOtpDto request) {
@@ -296,6 +298,74 @@ public class UserServiceImpl implements UserService {
         return "User deleted successfully";
     }
 
+    // ---------------- Presence ----------------
+
+    @Override
+    public void logout(String email) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Move lastSeen back so the user shows OFFLINE immediately
+        user.setLastSeen(LocalDateTime.now().minusMinutes(5));
+        userRepository.save(user);
+    }
+
+    @Override
+    public void heartbeat(String email, boolean active) {
+
+        LocalDateTime now = LocalDateTime.now();
+
+        if (active) {
+            userRepository.touchActivity(email, now, now.minusSeconds(10));
+        } else {
+            userRepository.touchSeen(email, now);
+        }
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<UserPresenceDto> getAllUsersPresence(String requesterEmail) {
+
+        User requester = userRepository.findByEmail(requesterEmail)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        if (!"ADMIN".equalsIgnoreCase(requester.getRole())) {
+            throw new RuntimeException("Only ADMIN can view user online status");
+        }
+
+        return userRepository.findAll().stream()
+                .filter(u -> !u.getId().equals(requester.getId()))
+                .map(u -> {
+                    UserPresenceDto dto = new UserPresenceDto();
+                    dto.setId(u.getId());
+                    dto.setName(u.getName());
+                    dto.setEmail(u.getEmail());
+                    dto.setRole(u.getRole());
+                    dto.setLastSeen(u.getLastSeen());
+                    dto.setLastActivity(u.getLastActivity());
+                    dto.setStatus(calculatePresence(u));
+                    return dto;
+                })
+                .toList();
+    }
+
+    private PresentStatus calculatePresence(User user) {
+
+        LocalDateTime now = LocalDateTime.now();
+
+        boolean open = user.getLastSeen() != null
+                && user.getLastSeen().isAfter(now.minusMinutes(2));
+
+        boolean used = user.getLastActivity() != null
+                && user.getLastActivity().isAfter(now.minusMinutes(5));
+
+        if (!open) return PresentStatus.OFFLINE;
+        return used ? PresentStatus.ACTIVE : PresentStatus.IDLE;
+    }
+
+    // ---------------- Mappers ----------------
+
     private UserResponseDto mapToUserResponse(User user) {
 
         UserResponseDto userResponse = new UserResponseDto();
@@ -307,7 +377,10 @@ public class UserServiceImpl implements UserService {
         userResponse.setRole(user.getRole());
         userResponse.setStatus(user.getStatus());
         userResponse.setCreatedAt(user.getCreatedAt());
-        userResponse.setPassword(user.getPassword());
+
+        userResponse.setLastSeen(user.getLastSeen());
+        userResponse.setLastActivity(user.getLastActivity());
+        userResponse.setPresenceStatus(calculatePresence(user));
 
         if (user.getCompany() != null) {
             userResponse.setCompanyId(user.getCompany().getId());

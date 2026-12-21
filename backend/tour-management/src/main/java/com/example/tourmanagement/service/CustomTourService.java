@@ -234,14 +234,12 @@ public class CustomTourService {
         return out;
     }
 
-    /** DB keys -> public URLs for the client. */
     private List<String> toUrls(List<String> keys) {
-        return list(keys).stream().map(storage::getPublicUrl).filter(Objects::nonNull).toList();
+        return list(keys).stream().map(storage::getUrl).filter(Objects::nonNull).toList();
     }
 
-    /** Public URL prefix, derived from the existing getPublicUrl. */
     private String urlPrefix() {
-        String sample = storage.getPublicUrl("x");
+        String sample = storage.getUrl("x");
         return sample.substring(0, sample.length() - 1);
     }
 

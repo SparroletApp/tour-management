@@ -48,13 +48,11 @@ export interface CouponCompanyIdDto {
     companyId: number;
 }
 
-// Existing form-based validation request
 export interface CouponValidateDto {
     couponCode: string;
     formId: number;
 }
 
-// New tour-code-based validation request
 export interface TourCodeCouponValidateDto {
     tourCode: string;
     couponCode: string;

@@ -647,12 +647,7 @@ export default function TourForm({
                 });
 
                 const allCoupons = response ?? [];
-
-                // Keep all coupons so an already-applied coupon
-                // can still be displayed when editing.
                 setCoupons(allCoupons);
-
-                // Find the coupon already assigned to this tour.
                 const existingCouponId = data.tourPackage.couponId;
 
                 if (existingCouponId) {
@@ -664,7 +659,6 @@ export default function TourForm({
                         setSelectedCoupon(existingCoupon);
                         setCouponSearch(existingCoupon.couponCode);
                     } else {
-                        // Fallback to the coupon code returned by tour API.
                         setCouponSearch(
                             data.tourPackage.couponCode ?? ""
                         );

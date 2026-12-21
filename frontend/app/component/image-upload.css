@@ -436,11 +436,6 @@
     cursor: not-allowed;
 }
 
-
-/* =========================================
-   IMAGE SEARCH RESULT HEADING
-========================================= */
-
 .image-search-result-heading {
     display: flex;
     align-items: center;
@@ -461,10 +456,6 @@
     font-size: 12px;
     font-weight: 500;
 }
-
-/* =========================================
-   IMAGE SEARCH CARD
-========================================= */
 
 .image-search-card {
     padding: 0;
@@ -507,10 +498,6 @@
     color: #ffffff;
 }
 
-/* =========================================
-   PHOTOGRAPHER CREDIT
-========================================= */
-
 .image-search-credit {
     position: absolute;
     bottom: 0;
@@ -530,10 +517,6 @@
     text-overflow: ellipsis;
     z-index: 1;
 }
-
-/* =========================================
-   LOAD MORE
-========================================= */
 
 .image-search-load-more {
     display: flex;
@@ -565,10 +548,6 @@
     cursor: not-allowed;
 }
 
-/* =========================================
-   FOOTER ACTIONS
-========================================= */
-
 .image-search-footer-actions {
     display: flex;
     align-items: center;
@@ -576,7 +555,6 @@
     gap: 10px;
 }
 
-/* Cancel button */
 
 .image-search-cancel {
     height: 42px;
@@ -597,7 +575,6 @@
     color: #064e45;
 }
 
-/* Footer disabled states */
 
 .image-search-cancel:disabled,
 .image-search-close:disabled,
@@ -605,10 +582,6 @@
     opacity: 0.5;
     cursor: not-allowed;
 }
-
-/* =========================================
-   SELECTED IMAGE CARDS
-========================================= */
 
 .image-selected-card {
     border: 1px solid #dce8e4;
@@ -626,10 +599,6 @@
     background: #b02a37;
 }
 
-/* =========================================
-   SEARCH ERROR
-========================================= */
-
 .image-search-error {
     display: flex;
     align-items: center;
@@ -637,10 +606,6 @@
     border: 1px solid #f5c2c7;
     margin-bottom: 15px;
 }
-
-/* =========================================
-   RESPONSIVE FOOTER
-========================================= */
 
 @media (max-width: 600px) {
     .image-search-footer-actions {

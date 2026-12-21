@@ -17,6 +17,7 @@ export default function LayoutWrapper({
         pathname === "/login" ||
         pathname === "/super-admin/login" ||
         pathname === "/form" ||
+        pathname === "/custom-tour/view" ||
         pathname === "/forgot-password" ||
         pathname === "/tour-list" ||
         pathname.startsWith("/tour-form/") ||

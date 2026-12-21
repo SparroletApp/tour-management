@@ -4,8 +4,6 @@
     background: #f8faf9;
     min-height: 100vh;
 }
-
-/* Table card */
 .terms-table-card {
     background: #ffffff;
     border: 1px solid #e6eeeb;
@@ -46,7 +44,6 @@
     white-space: nowrap;
 }
 
-/* Responsive table */
 .terms-table-responsive {
     width: 100%;
     overflow-x: auto;
@@ -103,7 +100,6 @@
     font-weight: 600;
 }
 
-/* Name column */
 .terms-name-cell {
     display: flex;
     align-items: center;
@@ -130,7 +126,6 @@
     font-size: 16px;
 }
 
-/* Description */
 .terms-description {
     max-width: 350px;
     min-width: 180px;
@@ -141,14 +136,13 @@
     overflow-wrap: anywhere;
 }
 
-/* Dates */
 .terms-date {
     color: #788780 !important;
     white-space: nowrap;
     font-size: 12px !important;
 }
 
-/* Actions */
+
 .terms-actions-col {
     width: 110px;
     text-align: center !important;
@@ -182,7 +176,6 @@
     color: #ffffff;
 }
 
-/* Footer */
 .terms-table-footer {
     padding: 14px 22px;
     background: #fbfcfc;
@@ -191,7 +184,6 @@
     font-size: 12px;
 }
 
-/* Loading */
 .terms-loading {
     min-height: 220px;
     display: flex;
@@ -222,7 +214,6 @@
     }
 }
 
-/* Empty state */
 .terms-empty {
     min-height: 240px;
     display: flex;
@@ -309,7 +300,6 @@
     padding: 4px 8px;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
     .terms-page {
         padding: 12px;

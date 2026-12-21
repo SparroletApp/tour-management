@@ -966,11 +966,6 @@
     color: #82918d;
 }
 
-
-/* ==============================
-   COUPON SECTION
-============================== */
-
 .td-coupon-section {
     width: 100%;
     margin: 16px 0;
@@ -1010,8 +1005,6 @@
 .td-coupon-toggle > i {
     font-size: 13px;
 }
-
-/* Coupon Input */
 
 .td-coupon-input-wrapper {
     margin-top: 12px;
@@ -1084,8 +1077,6 @@
     cursor: not-allowed;
 }
 
-/* Applied Coupon */
-
 .td-applied-coupon {
     display: flex;
     align-items: center;
@@ -1142,8 +1133,6 @@
     text-decoration: underline;
 }
 
-/* Coupon Discount Badge */
-
 .td-coupon-badge {
     display: flex;
     align-items: center;
@@ -1166,8 +1155,6 @@
     color: #064e45;
 }
 
-/* Discounted Price */
-
 .td-price-old {
     margin-right: 7px;
     color: #929b97;
@@ -1181,8 +1168,6 @@
     font-weight: 800;
 }
 
-/* Animation */
-
 @keyframes couponSlide {
     from {
         opacity: 0;
@@ -1194,8 +1179,6 @@
         transform: translateY(0);
     }
 }
-
-/* Mobile Responsive */
 
 @media (max-width: 480px) {
     .td-coupon-input-group {

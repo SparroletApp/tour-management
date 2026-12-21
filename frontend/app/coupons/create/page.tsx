@@ -56,13 +56,11 @@ function CreateCoupons({ onClose, onSuccess }: CreateCouponsProps) {
         const usageLimitValue =
             usageLimit.trim() === "" ? null : Number(usageLimit);
 
-        // VALIDATE COUPON CODE
         if (!trimmedCode) {
             showToast("warning", "Please enter coupon code.");
             return;
         }
 
-        // VALIDATE PERCENTAGE
         if (
             !Number.isFinite(percentageValue) ||
             percentageValue <= 0 ||
@@ -72,7 +70,6 @@ function CreateCoupons({ onClose, onSuccess }: CreateCouponsProps) {
             return;
         }
 
-        // VALIDATE USAGE LIMIT
         if (
             usageLimitValue !== null &&
             (!Number.isInteger(usageLimitValue) || usageLimitValue <= 0)
@@ -81,7 +78,6 @@ function CreateCoupons({ onClose, onSuccess }: CreateCouponsProps) {
             return;
         }
 
-        // VALIDATE EXPIRY DATE (WITHOUT UTC CONVERSION)
         if (expiryDate) {
             const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -139,7 +135,6 @@ function CreateCoupons({ onClose, onSuccess }: CreateCouponsProps) {
     return (
         <section className="create-coupon-page">
 
-            {/* PAGE HEADER */}
             <div className="create-coupon-page-heading">
                 <div>
                     <h2>Create Coupon</h2>
@@ -157,7 +152,6 @@ function CreateCoupons({ onClose, onSuccess }: CreateCouponsProps) {
                 </button>
             </div>
 
-            {/* FORM CARD */}
             <div className="create-coupon-container">
 
                 <div className="create-coupon-header">
@@ -173,7 +167,6 @@ function CreateCoupons({ onClose, onSuccess }: CreateCouponsProps) {
 
                         <div className="row">
 
-                            {/* COUPON CODE */}
                             <div className="col-lg-6 col-md-6 col-12">
                                 <div className="create-coupon-field">
                                     <label>
@@ -193,7 +186,6 @@ function CreateCoupons({ onClose, onSuccess }: CreateCouponsProps) {
                                 </div>
                             </div>
 
-                            {/* PERCENTAGE */}
                             <div className="col-lg-6 col-md-6 col-12">
                                 <div className="create-coupon-field">
                                     <label>
@@ -227,7 +219,6 @@ function CreateCoupons({ onClose, onSuccess }: CreateCouponsProps) {
 
                         <div className="row">
 
-                            {/* EXPIRY DATE */}
                             <div className="col-lg-6 col-md-6 col-12">
                                 <div className="create-coupon-field">
                                     <label>Expiry Date</label>
@@ -246,7 +237,6 @@ function CreateCoupons({ onClose, onSuccess }: CreateCouponsProps) {
                                 </div>
                             </div>
 
-                            {/* USAGE LIMIT */}
                             <div className="col-lg-6 col-md-6 col-12">
                                 <div className="create-coupon-field">
                                     <label>Usage Limit</label>
@@ -272,7 +262,6 @@ function CreateCoupons({ onClose, onSuccess }: CreateCouponsProps) {
 
                         <div className="row">
 
-                            {/* STATUS */}
                             <div className="col-lg-6 col-md-6 col-12">
                                 <div className="create-coupon-field">
                                     <label>
@@ -296,7 +285,6 @@ function CreateCoupons({ onClose, onSuccess }: CreateCouponsProps) {
 
                     </div>
 
-                    {/* FOOTER */}
                     <div className="create-coupon-footer">
 
                         <button

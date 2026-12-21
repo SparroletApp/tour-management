@@ -48,6 +48,11 @@ function Sidebar() {
             icon: "bi-graph-up-arrow",
             path: "/dashboard",
         },
+            {
+            name: "Custom Tours",
+            icon: "bi-airplane-engines-fill",
+            path: "/custom-tour"
+        },
         {
             name: "Tours",
             icon: "bi-truck",
@@ -69,6 +74,7 @@ function Sidebar() {
             icon: "bi-credit-card-2-back",
             path: "/coupons"
         },
+    
         ...(userRole === "MANAGER"
             ? [
                 {

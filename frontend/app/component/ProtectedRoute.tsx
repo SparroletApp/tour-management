@@ -15,7 +15,7 @@ export default function ProtectedRoute({ children }: ProtectedRouteProps) {
     const [isAuthorized, setIsAuthorized] = useState(false);
 
     useEffect(() => {
-        const publicRoutes = ["/", "/form", "/tour-list"];
+        const publicRoutes = ["/", "/form", "/tour-list", "/custom-tour/view"];
 
         const isPublicRoute =
             publicRoutes.includes(pathname) ||

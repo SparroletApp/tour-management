@@ -30,7 +30,6 @@ export default function CreateForm() {
     const [loading, setLoading] = useState(false);
     const [packageLoading, setPackageLoading] = useState(true);
 
-    // Close package dropdown when clicking outside
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (
@@ -59,8 +58,6 @@ export default function CreateForm() {
 
         setCompanyId(Number(storedCompanyId));
     }, [router]);
-
-    // Fetch unassigned packages
     useEffect(() => {
         if (!companyId) return;
 
@@ -83,7 +80,6 @@ export default function CreateForm() {
         fetchPackages();
     }, [companyId]);
 
-    // Filter packages
     const filteredPackages = useMemo(() => {
         const search = packageSearch.trim().toLowerCase();
 
@@ -102,7 +98,6 @@ export default function CreateForm() {
         });
     }, [packages, packageSearch, selectedPackages]);
 
-    // Select package
     const handlePackageSelect = (pkg: TourPackage) => {
         if (!pkg.id) return;
 
@@ -118,14 +113,12 @@ export default function CreateForm() {
         setShowPackageDropdown(false);
     };
 
-    // Remove package
     const handleRemovePackage = (packageId: number) => {
         setSelectedPackages((previous) =>
             previous.filter((pkg) => pkg.id !== packageId)
         );
     };
 
-    // Submit form
     const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
 
@@ -267,7 +260,6 @@ export default function CreateForm() {
                             )}
                         </div>
 
-                        {/* Selected Package Tags */}
                         {selectedPackages.length > 0 && (
                             <div className="selected-packages-container">
 
@@ -316,7 +308,6 @@ export default function CreateForm() {
                         )}
                     </div>
 
-                    {/* Form Title */}
                     <div className="form-field">
                         <label>Form Title *</label>
 
@@ -329,7 +320,6 @@ export default function CreateForm() {
                         />
                     </div>
 
-                    {/* Description */}
                     <div className="form-field">
                         <label>Description</label>
 
@@ -341,7 +331,6 @@ export default function CreateForm() {
                         />
                     </div>
 
-                    {/* Expiry Date */}
                     <div className="form-field">
                         <label>Expiry Date</label>
 
@@ -352,7 +341,6 @@ export default function CreateForm() {
                         />
                     </div>
 
-                    {/* Multiple Submissions */}
                     <label className="form-checkbox">
                         <input
                             type="checkbox"
@@ -365,7 +353,6 @@ export default function CreateForm() {
                         Allow multiple submissions
                     </label>
 
-                    {/* Actions */}
                     <div className="create-form-actions">
 
                         <button

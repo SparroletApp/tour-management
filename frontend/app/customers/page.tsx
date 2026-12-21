@@ -114,11 +114,12 @@ function Customers() {
         return m;
     }, [customers]);
 
-    // Search and filter
+    // Search and filter customers, including assigned tour details
     const filtered = useMemo(() => {
         const q = search.trim().toLowerCase();
 
         return customers.filter((c) => {
+            // Status filter
             if (
                 statusFilter !== "ALL" &&
                 (c.status || "ENQUIRED") !== statusFilter
@@ -128,11 +129,52 @@ function Customers() {
 
             if (!q) return true;
 
-            return `${c.fullName} ${c.phone} ${c.email ?? ""}`
-                .toLowerCase()
-                .includes(q);
+            // Customer details
+            const customerDetails = [
+                c.fullName,
+                c.phone,
+                c.email,
+                c.id,
+                c.status,
+            ];
+
+            // Group tour details
+            const groupTour = groupTours.find(
+                (g) => g.id === c.tourPackageId
+            );
+
+            const groupTourDetails = [
+                c.tourPackageId,
+                groupTour?.id,
+                groupTour?.tourCode,
+                groupTour?.tourName,
+            ];
+
+            // Custom tour details
+            const customTour = customTours.find(
+                (t) => t.id === c.customPackageId
+            );
+
+            const customTourDetails = [
+                c.customPackageId,
+                customTour?.id,
+                customTour?.packageCode,
+                customTour?.title,
+            ];
+
+            // Search across all fields
+            const searchableText = [
+                ...customerDetails,
+                ...groupTourDetails,
+                ...customTourDetails,
+            ]
+                .filter((value) => value !== null && value !== undefined)
+                .join(" ")
+                .toLowerCase();
+
+            return searchableText.includes(q);
         });
-    }, [customers, search, statusFilter]);
+    }, [customers, groupTours, customTours, search, statusFilter]);
 
     // Pagination
     const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -243,60 +285,60 @@ function Customers() {
         }
     };
 
-// Delete customer with SweetAlert2 confirmation and toast
-const remove = async (customer: Customer) => {
-    if (!customer.id) return;
+    // Delete customer with SweetAlert2 confirmation and toast
+    const remove = async (customer: Customer) => {
+        if (!customer.id) return;
 
-    const result = await Swal.fire({
-        title: "Are you sure?",
-        text: `Do you really want to delete "${customer.fullName}"? This action cannot be undone.`,
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Yes, delete it!",
-        cancelButtonText: "Cancel",
-        confirmButtonColor: "#d33",
-        cancelButtonColor: "#6c757d",
-        reverseButtons: true,
-        focusCancel: true,
-    });
-
-    if (!result.isConfirmed) return;
-
-    setActionLoading(customer.id);
-    setError("");
-
-    try {
-        await customerService.remove(customer.id);
-
-        await load();
-
-        Swal.fire({
-            toast: true,
-            position: "top-end",
-            icon: "success",
-            title: "Customer deleted successfully",
-            showConfirmButton: false,
-            timer: 2500,
-            timerProgressBar: true,
+        const result = await Swal.fire({
+            title: "Are you sure?",
+            text: `Do you really want to delete "${customer.fullName}"? This action cannot be undone.`,
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Yes, delete it!",
+            cancelButtonText: "Cancel",
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#6c757d",
+            reverseButtons: true,
+            focusCancel: true,
         });
 
-    } catch (e: any) {
-        Swal.fire({
-            toast: true,
-            position: "top-end",
-            icon: "error",
-            title:
-                e?.response?.data?.message ||
-                e?.message ||
-                "Failed to delete customer",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-        });
-    } finally {
-        setActionLoading(null);
-    }
-};
+        if (!result.isConfirmed) return;
+
+        setActionLoading(customer.id);
+        setError("");
+
+        try {
+            await customerService.remove(customer.id);
+
+            await load();
+
+            Swal.fire({
+                toast: true,
+                position: "top-end",
+                icon: "success",
+                title: "Customer deleted successfully",
+                showConfirmButton: false,
+                timer: 2500,
+                timerProgressBar: true,
+            });
+
+        } catch (e: any) {
+            Swal.fire({
+                toast: true,
+                position: "top-end",
+                icon: "error",
+                title:
+                    e?.response?.data?.message ||
+                    e?.message ||
+                    "Failed to delete customer",
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+            });
+        } finally {
+            setActionLoading(null);
+        }
+    };
 
     if (!ready) return null;
 
@@ -325,7 +367,7 @@ const remove = async (customer: Customer) => {
                 <div className="customers-tools">
                     <input
                         className="cu-input"
-                        placeholder="Search name, phone, email..."
+                        placeholder="Search customer, phone, email, group tour ID, custom tour ID..."
                         value={search}
                         onChange={(e) => {
                             setSearch(e.target.value);
@@ -545,9 +587,8 @@ const remove = async (customer: Customer) => {
                         {pageNumbers.map((n) => (
                             <button
                                 key={n}
-                                className={`cu-btn small ${
-                                    n === currentPage ? "primary" : ""
-                                }`}
+                                className={`cu-btn small ${n === currentPage ? "primary" : ""
+                                    }`}
                                 onClick={() => setPage(n)}
                             >
                                 {n}
@@ -645,7 +686,7 @@ const remove = async (customer: Customer) => {
                             <h4>Previous notes</h4>
 
                             {notesCustomer.notes &&
-                            notesCustomer.notes.length > 0 ? (
+                                notesCustomer.notes.length > 0 ? (
                                 <div className="cu-notes-list">
                                     {notesCustomer.notes.map((note, index) => (
                                         <div

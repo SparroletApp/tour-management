@@ -76,6 +76,7 @@ public class SecurityConfig {
                                 "/api/form-submissions/create",
                                 "/swagger-ui.html",
                                 "/api/custom-tours/code/**",
+                                "/tour-media/custom-tours/**",
                                 "/tour-media/tours/**",
                                 "/api/form-builder/get-published-by-tour-code",
                                 "/v3/api-docs/**",

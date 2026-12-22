@@ -10,15 +10,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
-import java.util.Date;
 
 @Service
 public class JwtServiceImpl implements JwtService {
 
     private final SecretKey secretKey;
-
-    private static final long EXPIRATION_TIME =
-            24 * 60 * 60 * 1000L;
 
     public JwtServiceImpl(@Value("${jwt.secret}") String secret) {
 
@@ -44,12 +40,9 @@ public class JwtServiceImpl implements JwtService {
     @Override
     public String generateToken(String email) {
 
-        Date now = new Date();
-
         return Jwts.builder()
                 .subject(email)
-                .issuedAt(now)
-                .expiration(new Date(now.getTime() + EXPIRATION_TIME))
+                .issuedAt(new java.util.Date())
                 .signWith(secretKey)
                 .compact();
     }
@@ -66,9 +59,7 @@ public class JwtServiceImpl implements JwtService {
             Claims claims = extractAllClaims(token);
 
             return claims.getSubject() != null
-                    && !claims.getSubject().isBlank()
-                    && claims.getExpiration() != null
-                    && claims.getExpiration().after(new Date());
+                    && !claims.getSubject().isBlank();
 
         } catch (Exception e) {
             return false;

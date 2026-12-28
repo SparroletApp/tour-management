@@ -36,6 +36,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 || path.equals("/api/user/send-password-otp")
                 || path.equals("/api/user/verify-password-otp")
                 || path.equals("/api/user/reset-password")
+                || path.equals("/api/forms/get-published-by-tour-code")
+                || path.equals("/api/form-submissions/get-by-package")
+                || path.equals("/api/tours/get-by-company")
                 || path.equals("/error")
                 || path.startsWith("/swagger-ui/")
                 || path.startsWith("/v3/api-docs/");
